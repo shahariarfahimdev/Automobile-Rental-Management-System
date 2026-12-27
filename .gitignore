@@ -361,3 +361,12 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+# Local training data, printer output, database files and secrets
+Network_Printer.txt
+Synthetic_Training_Printer.txt
+*.bak
+*.mdf
+*.ldf
+.env
+.env.*
+!.env.example

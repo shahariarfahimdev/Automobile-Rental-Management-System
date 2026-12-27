@@ -1,0 +1,108 @@
+using System.Drawing;
+using System.Windows.Forms;
+
+namespace ARMSWinDesktopClient;
+partial class creditCardMSForm
+{
+    private Label titleLabel = null!;
+    private Button searchButton = null!;
+    private Button registrationButton = null!;
+    private Button updateButton = null!;
+    private Button deleteButton = null!;
+    private Button listButton = null!;
+    private Button exitButton = null!;
+
+    private void InitializeComponent()
+    {
+        SuspendLayout();
+        titleLabel = new Label();
+        titleLabel.Name = "titleLabel";
+        titleLabel.Location = new Point(20, 15);
+        titleLabel.Size = new Size(610, 36);
+        titleLabel.Text = "Credit Card Management System Portal";
+        titleLabel.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+        titleLabel.TextAlign = ContentAlignment.MiddleLeft;
+        searchButton = new Button();
+        searchButton.Name = "searchButton";
+        searchButton.Location = new Point(45, 64);
+        searchButton.Size = new Size(560, 39);
+        searchButton.Text = "Credit Card Search";
+        searchButton.TabIndex = 1;
+        searchButton.TabStop = true;
+        searchButton.BackColor = Color.PeachPuff;
+        searchButton.UseVisualStyleBackColor = false;
+        searchButton.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+        searchButton.Click += searchButton_Click;
+        registrationButton = new Button();
+        registrationButton.Name = "registrationButton";
+        registrationButton.Location = new Point(45, 112);
+        registrationButton.Size = new Size(560, 39);
+        registrationButton.Text = "Credit Card Registration";
+        registrationButton.TabIndex = 2;
+        registrationButton.TabStop = true;
+        registrationButton.BackColor = Color.PeachPuff;
+        registrationButton.UseVisualStyleBackColor = false;
+        registrationButton.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+        updateButton = new Button();
+        updateButton.Name = "updateButton";
+        updateButton.Location = new Point(45, 160);
+        updateButton.Size = new Size(560, 39);
+        updateButton.Text = "Credit Card Update";
+        updateButton.TabIndex = 3;
+        updateButton.TabStop = true;
+        updateButton.BackColor = Color.PeachPuff;
+        updateButton.UseVisualStyleBackColor = false;
+        updateButton.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+        deleteButton = new Button();
+        deleteButton.Name = "deleteButton";
+        deleteButton.Location = new Point(45, 208);
+        deleteButton.Size = new Size(560, 39);
+        deleteButton.Text = "Credit Card Delete";
+        deleteButton.TabIndex = 4;
+        deleteButton.TabStop = true;
+        deleteButton.BackColor = Color.PeachPuff;
+        deleteButton.UseVisualStyleBackColor = false;
+        deleteButton.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+        listButton = new Button();
+        listButton.Name = "listButton";
+        listButton.Location = new Point(45, 256);
+        listButton.Size = new Size(560, 39);
+        listButton.Text = "Credit Card List";
+        listButton.TabIndex = 5;
+        listButton.TabStop = true;
+        listButton.BackColor = Color.PeachPuff;
+        listButton.UseVisualStyleBackColor = false;
+        listButton.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+        exitButton = new Button();
+        exitButton.Name = "exitButton";
+        exitButton.Location = new Point(45, 304);
+        exitButton.Size = new Size(560, 39);
+        exitButton.Text = "Exit";
+        exitButton.TabIndex = 6;
+        exitButton.TabStop = true;
+        exitButton.BackColor = Color.PeachPuff;
+        exitButton.UseVisualStyleBackColor = false;
+        exitButton.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+        exitButton.Click += exitButton_Click;
+        this.Controls.Add(titleLabel);
+        this.Controls.Add(searchButton);
+        this.Controls.Add(registrationButton);
+        this.Controls.Add(updateButton);
+        this.Controls.Add(deleteButton);
+        this.Controls.Add(listButton);
+        this.Controls.Add(exitButton);
+        AutoScaleDimensions = new SizeF(7F, 15F);
+        AutoScaleMode = AutoScaleMode.Font;
+        Font = new Font("Segoe UI", 9F);
+        BackColor = Color.Thistle;
+        ClientSize = new Size(650, 382);
+        Name = "creditCardMSForm";
+        Text = "Credit Card Management System Portal";
+        StartPosition = FormStartPosition.CenterScreen;
+        FormBorderStyle = FormBorderStyle.FixedSingle;
+        MaximizeBox = false;
+
+        ResumeLayout(false);
+        PerformLayout();
+    }
+}

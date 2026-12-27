@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ARMSBOLayer\ARMSBOLayer.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Update="mainWelcomeForm.cs;erpSystemForm.cs;creditCardMSForm.cs;searchForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Update="mainWelcomeForm.Designer.cs">
+      <DependentUpon>mainWelcomeForm.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Update="erpSystemForm.Designer.cs">
+      <DependentUpon>erpSystemForm.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Update="creditCardMSForm.Designer.cs">
+      <DependentUpon>creditCardMSForm.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Update="searchForm.Designer.cs">
+      <DependentUpon>searchForm.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+</Project>

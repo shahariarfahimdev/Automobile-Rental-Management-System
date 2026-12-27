@@ -4,11 +4,11 @@
 
 Developed by **Shahariar Fahim** · City Tech, The City University of New York · Software Development with .NET
 
-[Desktop setup](#run-the-windows-desktop-application) · [Architecture](#system-architecture) · [Database integration](#database-integration) · [Web demonstration source](docs/index.html)
+[Desktop setup](#run-the-windows-desktop-application) · [Architecture](#system-architecture) · [Database integration](#database-integration) · [Web application source](docs/index.html) · [Architecture showcase & charts](docs/architecture.html)
 
-**[Live web demonstration](https://shahariarfahimdev.github.io/Automobile-Rental-Management-System/)** — publishing source is prepared; this URL becomes available after the repository is renamed and GitHub Pages is enabled for the `master` branch, `/docs` folder.
+**[Launch the web edition](https://shahariarfahimdev.github.io/Automobile-Rental-Management-System/)** — a browser version of the exact four-form desktop workflow and layout. Uses a separate synthetic relational fixture, not the real SQL Server database.
 
-> The Windows Forms application is the real database-connected implementation. The browser demonstration is a separate educational simulation that uses synthetic records and does not connect to a live database. It is not a payment-processing service.
+> The Windows Forms application is the real database-connected implementation. The browser edition reproduces the four Windows Forms screens and their implemented behavior using synthetic records and browser-local printer storage. It does not connect to a live database. It is not a payment-processing service.
 
 ## System overview
 
@@ -201,6 +201,10 @@ The simulated printer file is created alongside the desktop executable:
 - No database backups, payment data, generated print files, secrets or credentials should be published.
 - The pin to Microsoft.Bcl.Cryptography 10.0.16 addresses the previously reported package advisory; repeat the NuGet audit after restoring packages. A dependency patch is not a complete security assessment.
 
+## Web edition
+
+The web edition follows the desktop application's original peach welcome form, cyan enterprise resource planning portal, thistle credit card portal and thistle search form. Start from the welcome screen and navigate to Credit Card Search. Click a synthetic identifier beneath the application window or enter `DEMO-1001`, `DEMO-1002` or `DEMO-1003`, then click Search. Print appends the synthetic record to browser-local storage; the separate printer viewer can download `Network_Printer.txt`. Unimplemented desktop buttons remain unimplemented. The web edition does not expose the Windows desktop or SQL Server runtime.
+
 ## Project layout
 
 ```text
@@ -212,7 +216,8 @@ Automobile Rental Management System
 ├── database/
 │   └── portfolio-demo.sql # Independent synthetic training fixture
 └── docs/
-    └── index.html         # Browser-based demonstration / portfolio guide
+    ├── index.html         # Four-screen Windows Forms web edition
+    └── architecture.html  # Portfolio architecture & database charts
 ```
 
 ## Acknowledgments

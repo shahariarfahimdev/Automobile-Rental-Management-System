@@ -1,34 +1,305 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Automobile Rental Management System — four-tier .NET architecture and safe interactive browser simulation."><title>Automobile Rental Management System | Shahariar Fahim</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Browser counterpart of the Automobile Rental Management System Windows Forms application. Uses synthetic demonstration records only.">
+<title>Automobile Rental Management System — EZRental</title>
 <style>
-:root{color-scheme:light;--ink:#182738;--muted:#64758a;--bg:#f4f6f8;--line:#dce3e9;--accent:#006e70;--nav:#142c3d;--soft:#e5f2ef;--paper:#fff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}a{color:var(--accent)}button,input{font:inherit}button,a{touch-action:manipulation}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #e2a450;outline-offset:3px}.wrap{width:min(1160px,calc(100% - 48px));margin:auto}header{background:var(--nav);color:#fff;position:sticky;top:0;z-index:5}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px}.brand{color:#fff;text-decoration:none;font-weight:700;letter-spacing:.015em}.brand span{color:#83d6c9}.nav{display:flex;gap:24px;align-items:center;flex-wrap:wrap}.nav a{color:#e4eaf0;text-decoration:none;font-size:14px}.nav a:hover{text-decoration:underline}.hero{background:linear-gradient(115deg,#142c3d,#1b4650);color:#fff;padding:64px 0 52px}.hero-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:40px;align-items:end}.eyebrow{font-weight:700;text-transform:uppercase;letter-spacing:.15em;font-size:12px;color:#9be3d7}.hero h1{font-size:clamp(36px,5vw,58px);line-height:1.08;letter-spacing:-.04em;max-width:780px;margin:12px 0 18px}.hero p{max-width:700px;font-size:17px;color:#dce9ed;margin:0}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;border:1px solid transparent;text-decoration:none;font-weight:650;border-radius:7px;padding:10px 16px;cursor:pointer;font-size:14px;min-height:44px}.btn:hover{background:#005b5c}.hero .btn{background:#9be3d7;color:#11323a}.hero .btn.alt{background:transparent;border-color:#6c929d;color:#fff}.secondary{background:#fff;border:1px solid var(--line);color:var(--ink)}.secondary:hover{background:#f1f4f7}.hero aside{border-left:1px solid #62828a;padding-left:24px;color:#d9e9eb;font-size:14px}.hero aside strong{color:#fff;display:block;font-size:18px;margin-bottom:8px}.stats{display:grid;grid-template-columns:repeat(4,1fr);background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:24px}.stat{padding:22px;border-right:1px solid var(--line)}.stat:last-child{border:0}.stat strong{font-size:29px;display:block;line-height:1;color:var(--accent)}.stat span{font-size:13px;color:var(--muted);display:block;margin-top:9px}.section{padding:46px 0 0;scroll-margin-top:80px}.section h2{font-size:28px;letter-spacing:-.03em;margin:0 0 6px}.intro{color:var(--muted);max-width:780px;margin:0 0 22px}.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px}.architecture{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:12px;align-items:stretch}.tier{background:white;border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:9px;padding:18px 14px}.tier span{display:block;font-size:12px;color:var(--muted);text-transform:uppercase;font-weight:700;letter-spacing:.06em}.tier strong{display:block;margin-top:8px}.tier p{font-size:13px;color:var(--muted);margin:6px 0 0}.arrow{align-self:center;color:var(--accent);font-weight:800;font-size:24px}.small{font-size:13px;color:var(--muted)}.pill{display:inline-flex;font-size:12px;color:#225854;padding:4px 9px;background:var(--soft);border-radius:20px;font-weight:650}.demo-grid{display:grid;grid-template-columns:1.55fr .85fr;gap:16px;align-items:start}.demo-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}.search{display:flex;gap:8px;align-items:end}.search label{display:flex;flex-direction:column;flex:1;font-size:13px;font-weight:600;gap:6px}.search input{width:100%;min-width:0;padding:11px 12px;border-radius:7px;border:1px solid #adc0cb;background:#fff;color:var(--ink)}.sample-ids{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.chip{display:inline-block;background:#f1f7f7;border:1px solid #c2d8d9;color:#246368;border-radius:6px;padding:6px 8px;cursor:pointer;font-size:12px;font-family:ui-monospace,monospace}.chip:hover{background:#dbeceb}#message{background:#f2f6f7;color:#345363;border-left:3px solid var(--accent);padding:10px 12px;min-height:45px;margin:12px 0 20px;font-size:14px}.record{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;margin:0}.record div{border-top:1px solid var(--line);padding:11px 0;min-width:0}.record dt{color:var(--muted);font-size:12px}.record dd{font-size:14px;font-weight:600;margin:4px 0 0;overflow-wrap:anywhere}.printout{margin-top:14px;display:block;width:100%;min-height:140px;max-height:260px;background:#f4f6f8;overflow:auto;border:1px solid var(--line);border-radius:7px;padding:12px;font-size:12px;white-space:pre-wrap;color:#2d4657}.print-count{font-size:13px;margin-top:12px;color:var(--muted)}.chart{display:grid;gap:20px;margin:20px 0 8px}.barhead{display:flex;justify-content:space-between;gap:12px;font-size:13px;margin-bottom:6px}.barhead strong{font-family:ui-monospace,monospace}.bar{height:22px;border-radius:5px;display:flex;overflow:hidden;background:#edf1f3;max-width:100%}.available{background:#127f7e}.used{background:#a4c3c8}.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:12px;color:var(--muted)}.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}.db-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.relation{display:grid;gap:8px}.relation-row{display:grid;grid-template-columns:minmax(0,1fr) 25px minmax(0,1fr);align-items:center;gap:8px;font-size:13px}.entity{border-radius:7px;background:#f2f6f7;border:1px solid var(--line);padding:10px;line-height:1.3;font-weight:600;overflow-wrap:anywhere}.entity.primary{background:#e0efec;border-color:#90bcb5}.relation-row .to{color:var(--accent);text-align:center;font-weight:700}.code{white-space:pre-wrap;overflow:auto;padding:18px;background:#152d3e;color:#e1eef2;font:13px/1.6 ui-monospace,monospace;border-radius:7px}.rowtable{width:100%;border-collapse:collapse;font-size:14px}.rowtable th,.rowtable td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top}.rowtable th{color:var(--muted);font-weight:650}.rowtable tr:last-child td{border:0}.good{color:#1a6c59;font-weight:700}.planned{color:#886324;font-weight:650}.notes{margin:16px 0 0;font-size:13px;color:var(--muted)}footer{margin-top:48px;background:var(--nav);color:#dce9ed;padding:26px 0;font-size:14px}footer a{color:#9be3d7}h3{margin:0 0 8px;font-size:17px}@media(max-width:850px){.hero-grid,.demo-grid,.db-grid{grid-template-columns:1fr}.hero aside{border-left:0;border-top:1px solid #62828a;padding:18px 0 0}.architecture{grid-template-columns:1fr 1fr}.arrow{display:none}.stats{grid-template-columns:repeat(2,1fr)}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.nav{gap:12px}.top{padding:10px 0;flex-wrap:wrap}.hero{padding:40px 0}.wrap{width:calc(100% - 28px)}}@media(max-width:480px){.architecture,.record{grid-template-columns:1fr}.search{flex-direction:column;align-items:stretch}.card{padding:15px}.nav{font-size:12px;gap:10px}.hero h1{font-size:34px}.stat{padding:16px}.relation-row{grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr)}}
-</style></head><body>
-<header><div class="wrap top"><a class="brand" href="#top">Shahariar Fahim <span>· Engineering</span></a><nav class="nav" aria-label="Main navigation"><a href="#architecture">Architecture</a><a href="#demonstration">Demonstration</a><a href="#database">Database</a><a href="#implementation">Implementation</a><a id="nav-source" href="https://github.com/shahariarfahimdev/ARMS">GitHub ↗</a></nav></div></header>
-<main id="top"><section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">Desktop software · Database integration · C# / .NET 10</div><h1>Automobile Rental Management System</h1><p>A four-tier desktop solution for automobile rental agency operations. Explore the implemented credit card information search workflow, relational database integration, and separation of responsibilities.</p><div class="actions"><a class="btn" href="#demonstration">Try interactive demonstration ↓</a><a class="btn alt" id="hero-source" href="https://github.com/shahariarfahimdev/ARMS">View source on GitHub ↗</a></div></div><aside><strong>Educational software project</strong>CST4708 · New York City College of Technology. The Windows application runs locally with SQL Server Express. This web experience uses fabricated training records only.</aside></div></section>
-<div class="wrap"><div class="stats" aria-label="Implementation metrics"><div class="stat"><strong>4</strong><span>Architecture tiers</span></div><div class="stat"><strong>3</strong><span>Visual Studio projects</span></div><div class="stat"><strong>4</strong><span>Windows Forms</span></div><div class="stat"><strong>5</strong><span>Tables in search query</span></div></div>
-<section class="section" id="architecture"><h2>System architecture</h2><p class="intro">Follow the search request from the presentation layer to the database and back through the data transfer object.</p><div class="architecture"><div class="tier"><span>Presentation</span><strong>Windows Forms client</strong><p>Navigation, input, search results</p></div><div class="arrow" aria-hidden="true">↔</div><div class="tier"><span>Business Object</span><strong>Credit Card object</strong><p>Load, map, print</p></div><div class="arrow" aria-hidden="true">↔</div><div class="tier"><span>Data Access</span><strong>Factory / DAO / DTO</strong><p>Parameterized ADO.NET command</p></div><div class="arrow" aria-hidden="true">↔</div><div class="tier"><span>Database</span><strong>SQL Server Express</strong><p>Record and reference tables</p></div></div></section>
-<section class="section" id="demonstration"><h2>Credit card information search</h2><p class="intro">Try a safe browser simulation of the desktop feature. Use one of the synthetic identifiers below. No SQL Server connection, real payment-card numbers, or external submissions are involved.</p><div class="demo-grid"><div class="card"><div class="demo-head"><h3>Search training records</h3><span class="pill">Synthetic data only</span></div><form class="search" id="search-form"><label for="key">Training record identifier<input id="key" placeholder="DEMO-1001" autocomplete="off" spellcheck="false" maxlength="32"></label><button type="submit" class="btn">Search</button></form><div class="sample-ids"><button class="chip" data-key="DEMO-1001">DEMO-1001</button><button class="chip" data-key="DEMO-1002">DEMO-1002</button><button class="chip" data-key="DEMO-1003">DEMO-1003</button><button class="chip" data-key="DEMO-NOT-FOUND">Test not found</button></div><div id="message" role="status" aria-live="polite">Select a training identifier and search.</div><dl class="record" id="record" aria-label="Record details"></dl><div class="actions"><button class="btn" id="print">Print to preview</button><button class="btn secondary" id="clear">Clear</button></div></div>
-<aside class="card"><h3>Simulated printer</h3><p class="small">Each successful print appends the retrieved synthetic record to this browser session. The actual desktop app writes to a local text file.</p><div id="counter" class="print-count" aria-live="polite">0 records printed</div><pre class="printout" id="output">No records printed yet.</pre><button class="btn secondary" id="download" disabled>Download text file</button><p class="notes">Reloading this page clears the session preview.</p></aside></div></section>
-<section class="section" id="database"><h2>Database integration</h2><p class="intro">The current search query joins one credit card table with four reference tables. The real Windows client uses a local SQL Server development database.</p><div class="db-grid"><div class="card"><h3>Relational model</h3><p class="small">Four foreign-key references → one record table</p><div class="relation"><div class="relation-row"><div class="entity">Processing Merchant Service Company</div><div class="to">→</div><div class="entity primary">Credit Card</div></div><div class="relation-row"><div class="entity">Credit Card Network Company</div><div class="to">→</div><div class="entity primary">Credit Card</div></div><div class="relation-row"><div class="entity">Issuing Bank</div><div class="to">→</div><div class="entity primary">Credit Card</div></div><div class="relation-row"><div class="entity">Corporate Merchant Bank</div><div class="to">→</div><div class="entity primary">Credit Card</div></div></div><p class="notes">Simplified view of the tables used by the implemented query, not the entire rental agency database.</p></div><div class="card"><h3>SQL search pattern</h3><p class="small">Illustrative abbreviated query; the actual DAO joins all four lookup tables.</p><pre class="code">SELECT c.CreditCardOwnerName,
-       c.CreditCardLimit,
-       c.CreditCardAvailableCredit
-FROM CREDITCARD AS c
-WHERE c.CreditCardNumber =
-      @CreditCardNumber;</pre><p class="notes">SQL parameters bind the record identifier. Windows Authentication supplies the local connection identity.</p></div></div>
-<div class="card" style="margin-top:16px"><h3>Synthetic training balances</h3><p class="small">Illustration of the three demo records, in USD. Used credit is calculated as credit limit minus available credit.</p><div class="legend"><span><i class="dot" style="background:#127f7e"></i>Available credit</span><span><i class="dot" style="background:#a4c3c8"></i>Used credit</span></div><div id="chart" class="chart"></div><p class="notes">All bars share an $8,000 scale. These are fictional values, not customer or production metrics.</p></div></section>
-<section class="section" id="implementation"><h2>Implementation and technology</h2><p class="intro">The core desktop implementation remains separate from this browser preview.</p><div class="db-grid"><div class="card"><h3>Technical stack</h3><table class="rowtable"><tbody><tr><td>Language / runtime</td><td>C# · .NET 10</td></tr><tr><td>Desktop interface</td><td>Windows Forms</td></tr><tr><td>Database</td><td>Microsoft SQL Server Express</td></tr><tr><td>Connectivity</td><td>ADO.NET · Microsoft.Data.SqlClient 8.0.0</td></tr><tr><td>Dependency patch</td><td>Microsoft.Bcl.Cryptography 10.0.16</td></tr><tr><td>Development</td><td>Visual Studio 2026</td></tr></tbody></table></div><div class="card"><h3>Feature scope</h3><table class="rowtable"><tbody><tr><td>Form navigation</td><td class="good">Implemented</td></tr><tr><td>Credit card search and retrieval</td><td class="good">Implemented</td></tr><tr><td>Print, Clear, Exit</td><td class="good">Implemented</td></tr><tr><td>Missing / blank search</td><td class="good">Implemented</td></tr><tr><td>Registration, update, deletion, list</td><td class="planned">Planned</td></tr><tr><td>Rental checkout / payment processing</td><td class="planned">Not implemented</td></tr></tbody></table></div></div><div class="card" style="margin-top:16px"><h3>Run the real desktop application</h3><p>Download the repository, open the solution in Visual Studio 2026, restore NuGet packages, and use SQL Server Express with your authorized classroom database or the separate synthetic portfolio fixture.</p><div class="actions" style="margin-top:12px"><a class="btn" id="setup-link" href="https://github.com/shahariarfahimdev/ARMS#run-the-windows-desktop-application">Desktop setup guide ↗</a><a class="btn secondary" id="sql-link" href="https://github.com/shahariarfahimdev/ARMS/blob/master/database/portfolio-demo.sql">Synthetic database setup ↗</a></div><p class="notes">Training use only. Do not enter or publish real payment-card information. The academic implementation uses instructor-provided code templates, previous coursework and AI-assisted development.</p></div></section></div>
-</main><footer><div class="wrap">Automobile Rental Management System · Developed by <a href="https://github.com/shahariarfahimdev">Shahariar Fahim</a> · Educational portfolio</div></footer>
+:root{--peach:#ffdab9;--thistle:#d8bfd8;--cyan:#c0ffff;--line:#87808a;--field:#fff;--desktop:#27292d;--text:#111;--bar:#f5f5f5}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;background:var(--desktop);color:var(--text);font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:13.333px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+.workspace{min-height:100dvh;display:flex;flex-direction:column;padding:24px 16px 12px;gap:14px}
+.stage{display:flex;justify-content:center;align-items:center;flex:1;min-height:0}
+.window{width:652px;max-width:100%;border:1px solid #aaa;border-radius:8px;overflow:hidden;background:var(--bar);box-shadow:0 12px 30px #0005}
+.window.search-window{width:742px}
+.titlebar{height:32px;background:var(--bar);display:flex;align-items:center;padding-left:10px;gap:8px;color:#535353;font-size:12px;user-select:none}
+.app-icon{display:grid;grid-template-columns:5px 5px;gap:2px;width:13px;height:13px;align-content:center}
+.app-icon i{display:block;width:5px;height:5px;background:#666}
+.titletext{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.window-actions{display:flex;align-items:stretch;height:32px}
+.frame-button{border:0;width:42px;background:transparent;color:#626262;padding:0;font-size:15px}
+.frame-button[disabled]{opacity:.42;cursor:default}
+.frame-button.close:hover{background:#c42b1c;color:#fff}
+.panel-body{position:relative}
+.menu-body{background:var(--peach);padding:15px 20px 39px}
+.menu-body.erp{background:var(--cyan)}
+.menu-body.cards{background:var(--thistle)}
+.menu-body h1{font-size:21.333px;font-weight:700;line-height:36px;margin:0 0 13px;white-space:normal}
+.menu-buttons{display:grid;gap:9px;margin:0 25px}
+.win-button{background:var(--peach);border:1px solid #fff;box-shadow:inset 0 0 0 1px #e5c7ac;border-radius:2px;min-height:30px;padding:3px 8px;font-weight:700;text-align:center}
+.win-button:hover{background:#ffe4cb;border-color:#8caec4}
+.win-button:focus-visible,.frame-button:focus-visible,input:focus-visible{outline:2px solid #1675bd;outline-offset:0}
+.win-button:active{background:#f4c8a2}
+.menu-buttons .win-button{min-height:39px;line-height:1.18}
+.win-button[aria-disabled="true"]{cursor:default}
+.win-button[aria-disabled="true"]:hover{background:var(--peach);border-color:#fff}
+.search-body{background:var(--thistle);padding:8px 12px}
+.search-body h1{font-size:22.667px;font-weight:700;line-height:33px;margin:0 0 5px}
+.section-box{border:1px solid var(--line);min-width:0}
+.section-label{font-weight:700;font-style:italic;line-height:24px;margin:0}
+.target{height:76px;display:flex;flex-direction:column;justify-content:space-between;padding:5px 12px 13px}
+.target-row{display:grid;grid-template-columns:185px minmax(0,278px) minmax(12px,1fr) 108px;align-items:center;gap:9px;padding-right:27px}
+.target-row label{font-weight:700}
+.target-row .win-button{grid-column:4;min-height:31px}
+input.form-field{border:1px solid #c1c1c1;box-shadow:inset 0 1px 1px #00000008;background:#fff;min-width:0;width:100%;padding:1px 4px;border-radius:0;height:23px;font-weight:400;line-height:20px}
+input.form-field:read-only{cursor:default}
+.target-row input{height:25px}
+.search-grid{display:grid;grid-template-columns:minmax(0,503fr) minmax(0,203fr);gap:10px;margin-top:12px}
+.results{padding:6px 12px 21px;min-height:486px}
+.results .section-label{margin-bottom:5px}
+.field-row{display:grid;grid-template-columns:minmax(0,180fr) minmax(0,290fr);gap:5px;align-items:center;min-height:27px}
+.field-row label{line-height:24px;white-space:normal}
+.print-panel{padding:8px;min-height:486px;text-align:left}
+.print-panel .section-label{min-height:50px;display:flex;align-items:center;line-height:17px}
+.print-panel .win-button{display:block;min-height:31px;width:95px;margin:8px auto 0}
+.bottom-panel{margin-top:10px;display:flex;justify-content:space-between;align-items:center;padding:5px 38px 5px 44px;height:42px}
+.bottom-panel .win-button{min-height:30px;width:100px}
+.bottom-panel .win-button:last-child{width:108px}
+.utility{width:min(100%,742px);margin:0 auto;color:#d8dadd;text-align:center;font-size:12px;line-height:1.6}
+.utility > div{margin:3px 0}
+.utility a,.utility button.link{color:#a7d8ff;font-size:12px;text-decoration:underline;text-underline-offset:2px}
+.utility button.link{border:0;background:none;padding:0}
+.utility button.link:disabled{opacity:.48;cursor:default;text-decoration:none}
+.sample-link{margin:0 4px}
+.closed{background:#333840;color:#fff;padding:28px 32px;border-radius:7px;text-align:center}
+.closed h1{font-size:21px;margin:0 0 9px}
+.closed button{margin-top:14px;width:200px;color:var(--text)}
+dialog{border:1px solid #9da2a8;border-radius:7px;padding:0;width:min(400px,calc(100vw - 36px));color:#111;background:#fff;box-shadow:0 12px 35px #0006}
+dialog::backdrop{background:#0005}
+.dialog-top{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#f5f5f5;height:32px;padding-left:12px;color:#535353;font-size:12px}
+.dialog-body{padding:23px 18px;min-height:70px;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.dialog-footer{background:#f0f0f0;display:flex;justify-content:flex-end;padding:10px 14px}
+.dialog-footer button{width:82px;min-height:29px;background:#fff;border:1px solid #aaa;border-radius:3px}
+#printerDialog{width:min(680px,calc(100vw - 36px))}
+.printer-body{margin:15px;max-height:55vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid #bbb;background:#fff;padding:12px;font:13px/1.5 ui-monospace,Consolas,monospace;min-height:90px}
+.printer-actions{display:flex;justify-content:flex-end;gap:8px;padding:10px 14px;background:#f0f0f0}
+.printer-actions button{padding:6px 12px;border:1px solid #aaa;background:white;border-radius:3px}
+.printer-actions button:disabled{opacity:.45;cursor:default}
+@media(max-height:770px){.workspace{padding-top:10px}.stage{align-items:flex-start}.utility{padding-bottom:6px}}
+@media(max-width:660px){.workspace{padding:12px 8px 8px}.menu-body{padding:12px 12px 24px}.menu-body h1{font-size:19px;line-height:1.25;margin-bottom:16px}.menu-buttons{margin:0 12px}.menu-buttons .win-button{min-height:42px}.search-body{padding:8px}.search-body h1{font-size:20px}.target{height:auto;gap:8px;padding:8px}.target-row{grid-template-columns:1fr 84px;gap:5px;padding-right:0}.target-row label{grid-column:1/-1}.target-row .win-button{grid-column:2}.search-grid{grid-template-columns:1fr;gap:8px}.results{min-height:0;padding:6px 8px 12px}.field-row{grid-template-columns:minmax(0,44fr) minmax(0,56fr);min-height:31px;gap:3px}.field-row label{font-size:12px;line-height:1.25}.print-panel{min-height:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px}.print-panel .section-label{min-height:0}.print-panel .win-button{margin:0;flex:0 0 90px}.bottom-panel{padding:5px 12px}.utility{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="workspace">
+<main class="stage" aria-label="Automobile Rental Management System application">
+<section class="window" id="window" aria-label="Application window">
+<div class="titlebar"><span class="app-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="titletext" id="windowTitle">EZRental POS System</span><div class="window-actions"><button class="frame-button" disabled aria-label="Minimize unavailable in web edition">−</button><button class="frame-button" disabled aria-label="Maximize unavailable in web edition">□</button><button class="frame-button close" id="closeWindow" aria-label="Close current form">×</button></div></div>
+
+<section id="welcome" class="panel-body menu-body" aria-labelledby="welcomeTitle">
+<h1 id="welcomeTitle">EZRental POS System</h1>
+<div class="menu-buttons">
+<button class="win-button" aria-disabled="true" title="Not programmed in Sprint 1">Point-of-Sales &amp; Rentals</button>
+<button class="win-button" data-open="erp">Enterprise Resource Planning (ERP) System Portal</button>
+<button class="win-button" data-exit>Exit Application</button>
+</div></section>
+
+<section id="erp" class="panel-body menu-body erp" aria-labelledby="erpTitle" hidden>
+<h1 id="erpTitle">Enterprise Resource Planning (ERP) System Portal</h1>
+<div class="menu-buttons">
+<button class="win-button" data-open="cards">Credit Card Management System</button>
+<button class="win-button" aria-disabled="true" title="Not programmed in Sprint 1">Vehicle Inventory, Transportation &amp; Maintenance Management System (Coming Soon)</button>
+<button class="win-button" aria-disabled="true" title="Not programmed in Sprint 1">Customer Relationship Management (CRM) System (Coming Soon)</button>
+<button class="win-button" aria-disabled="true" title="Not programmed in Sprint 1">Human Resource Management System (Coming Soon)</button>
+<button class="win-button" aria-disabled="true" title="Not programmed in Sprint 1">Finance &amp; Operations Management System (Coming Soon)</button>
+<button class="win-button" aria-disabled="true" title="Not programmed in Sprint 1">Marketing Management System (Coming Soon)</button>
+<button class="win-button" aria-disabled="true" title="Not programmed in Sprint 1">Customer Field Service Management System (Coming Soon)</button>
+<button class="win-button" data-exit>Exit</button>
+</div></section>
+
+<section id="cards" class="panel-body menu-body cards" aria-labelledby="cardsTitle" hidden>
+<h1 id="cardsTitle">Credit Card Management System Portal</h1>
+<div class="menu-buttons">
+<button class="win-button" data-open="search">Credit Card Search</button>
+<button class="win-button" aria-disabled="true" title="Not programmed in Sprint 1">Credit Card Registration</button>
+<button class="win-button" aria-disabled="true" title="Not programmed in Sprint 1">Credit Card Update</button>
+<button class="win-button" aria-disabled="true" title="Not programmed in Sprint 1">Credit Card Delete</button>
+<button class="win-button" aria-disabled="true" title="Not programmed in Sprint 1">Credit Card List</button>
+<button class="win-button" data-exit>Exit</button>
+</div></section>
+
+<section id="search" class="panel-body search-body" aria-labelledby="searchTitle" hidden>
+<h1 id="searchTitle">Credit Card Search</h1>
+<form id="searchForm" class="section-box target">
+<div class="section-label">Enter Credit Card Number &amp; Click Search:</div>
+<div class="target-row">
+<label for="searchTargetCreditCardNumberTextBox">Credit Card Number</label>
+<input class="form-field" id="searchTargetCreditCardNumberTextBox" name="trainingIdentifier" autocomplete="off" spellcheck="false" maxlength="32" aria-describedby="sampleHint">
+<button class="win-button" type="submit" id="searchCreditCardButton">Search</button>
+</div></form>
+<div class="search-grid">
+<section class="section-box results" aria-label="Credit Card Information">
+<div class="section-label">Credit Card Information:</div>
+<div id="resultFields"></div>
+</section>
+<section class="section-box print-panel" aria-label="Print Credit Card Information">
+<div class="section-label">Print Credit Card Information:</div>
+<button class="win-button" id="searchPrintButton" type="button">Print</button>
+</section></div>
+<div class="section-box bottom-panel">
+<button class="win-button" id="searchClearButton" type="button">Clear</button>
+<button class="win-button" id="searchExitButton" type="button" data-exit>Exit</button>
+</div></section>
+</section>
+<section id="closed" class="closed" hidden><h1>EZRental POS System</h1><div>Application closed.</div><button type="button" class="win-button" id="restart">Open Application</button></section>
+</main>
+<footer class="utility" aria-label="Web edition information">
+<div>Web edition of <strong>Automobile Rental Management System</strong> · Synthetic training data only. No live SQL Server connection.</div>
+<div id="sampleHint" hidden>Test records: <button type="button" class="link sample-link" data-sample="DEMO-1001">DEMO-1001</button><button type="button" class="link sample-link" data-sample="DEMO-1002">DEMO-1002</button><button type="button" class="link sample-link" data-sample="DEMO-1003">DEMO-1003</button></div>
+<div><button type="button" class="link" id="openPrinter">View Network_Printer.txt</button> · <a href="architecture.html">Architecture &amp; database diagrams</a> · <a href="https://github.com/shahariarfahimdev/Automobile-Rental-Management-System">Download desktop source</a> · Shahariar Fahim</div>
+</footer></div>
+
+<dialog id="messageDialog" aria-labelledby="messageTitle" aria-describedby="messageText">
+<div class="dialog-top"><span id="messageTitle">EZRental POS System</span><button class="frame-button close" id="messageClose" aria-label="Close message">×</button></div>
+<div class="dialog-body" id="messageText"></div>
+<div class="dialog-footer"><button type="button" id="messageOK">OK</button></div>
+</dialog>
+<dialog id="printerDialog" aria-labelledby="printerTitle">
+<div class="dialog-top"><span id="printerTitle">Network_Printer.txt — simulated printer</span><button class="frame-button close" id="printerClose" aria-label="Close network printer">×</button></div>
+<pre id="printerText" class="printer-body"></pre>
+<div class="printer-actions"><button type="button" id="downloadPrint">Download text file</button><button type="button" id="printerOK">Close</button></div>
+</dialog>
 <script>
-const samples=[{id:"DEMO-1001",owner:"Demo Customer A",merchant:"Example Merchant Services",network:"Example Network",issuer:"Example Issuing Bank",bank:"Example Merchant Bank",expiry:"01/31/2030",address:"Training Address 1",address2:"",city:"Example City",state:"NY",zip:"00000",country:"USA",limit:5000,available:3500,active:true},{id:"DEMO-1002",owner:"Demo Customer B",merchant:"Sample Payment Services",network:"Sample Network",issuer:"Sample Issuing Bank",bank:"Sample Merchant Bank",expiry:"06/30/2031",address:"Training Address 2",address2:"Unit B",city:"Example City",state:"NY",zip:"00000",country:"USA",limit:8000,available:6200,active:true},{id:"DEMO-1003",owner:"Demo Customer C",merchant:"Example Merchant Services",network:"Sample Network",issuer:"Example Issuing Bank",bank:"Sample Merchant Bank",expiry:"03/31/2032",address:"Training Address 3",address2:"",city:"Example City",state:"NY",zip:"00000",country:"USA",limit:3000,available:900,active:false}];
-const $=id=>document.getElementById(id),money=v=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(v),fields=[["Training identifier","id"],["Owner name","owner"],["Merchant service company","merchant"],["Network company","network"],["Issuing bank","issuer"],["Corporate merchant bank","bank"],["Expiration date","expiry"],["Address line 1","address"],["Address line 2","address2"],["City","city"],["State","state"],["ZIP code","zip"],["Country","country"],["Credit limit","limit"],["Available credit","available"],["Activation status","active"]];
-let current=null, printed=[];
-function value(record,key){return !record?"—":key==="limit"||key==="available"?money(record[key]):key==="active"?(record[key]?"Active":"Inactive"):record[key]||"—"}
-function render(record){$("record").replaceChildren();for(const [label,key] of fields){const div=document.createElement("div"),dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=label;dd.textContent=value(record,key);div.append(dt,dd);$("record").append(div)}}
-function message(s){$("message").textContent=s}
-function search(){current=samples.find(r=>r.id===$("key").value.trim().toUpperCase())||null;render(current);message(current?"Record found. Synthetic information retrieved.":"Credit Card Record Not Found.");}
-$("search-form").addEventListener("submit",e=>{e.preventDefault();search()});$("key").addEventListener("input",()=>{current=null;render(null);message("Click Search to retrieve the entered identifier.")});document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{$("key").value=b.dataset.key;search()}));$("clear").addEventListener("click",()=>{$("key").value="";current=null;render(null);message("Search cleared.");$("key").focus()});$("print").addEventListener("click",()=>{if(!current){message("NO CREDIT CARD DATA AVAILABLE TO PRINT");return;}printed.push("SYNTHETIC TRAINING RECORD\n"+fields.map(([label,key])=>label+" = "+value(current,key)).join("\n"));$("output").textContent=printed.join("\n\n");$("counter").textContent=printed.length+" record"+(printed.length===1?"":"s")+" printed";$("download").disabled=false;message("Record sent to simulated network printer.")});$("download").addEventListener("click",()=>{if(!printed.length)return;const url=URL.createObjectURL(new Blob([printed.join("\n\n")],{type:"text/plain"})),a=document.createElement("a");a.href=url;a.download="Synthetic_Training_Printer.txt";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});render(null);
-for(const r of samples){const item=document.createElement("div"),head=document.createElement("div");head.className="barhead";const label=document.createElement("strong"),fig=document.createElement("span");label.textContent=r.id;fig.textContent=money(r.available)+" available / "+money(r.limit)+" limit";head.append(label,fig);const bar=document.createElement("div");bar.className="bar";bar.setAttribute("role","img");bar.setAttribute("aria-label",r.id+": "+money(r.available)+" available and "+money(r.limit-r.available)+" used out of "+money(r.limit));const available=document.createElement("div"),used=document.createElement("div");available.className="available";used.className="used";available.style.width=(r.available/8000*100)+"%";used.style.width=((r.limit-r.available)/8000*100)+"%";bar.append(available,used);item.append(head,bar);$("chart").append(item)}
-// On GitHub Pages, derive the repository from the published path, so links survive renaming.
-if(location.hostname==="shahariarfahimdev.github.io"){const path=location.pathname.split("/").filter(Boolean)[0];if(path){const repoURL="https://github.com/shahariarfahimdev/"+encodeURIComponent(path);$("nav-source").href=repoURL;$("hero-source").href=repoURL;$("setup-link").href=repoURL+"#run-the-windows-desktop-application";$("sql-link").href=repoURL+"/blob/master/database/portfolio-demo.sql"}}
-</script></body></html>
+"use strict";
+// This isolated, browser-side relational fixture mirrors the five SQL Server tables
+// used by CreditCardDAO. The hosted site never contacts the classroom database.
+const fixture = {
+    merchants:[{code:1,name:"Example Merchant Services"},{code:2,name:"Sample Payment Services"}],
+    networks:[{code:1,name:"Example Network"},{code:2,name:"Sample Network"}],
+    issuers:[{code:1,name:"Example Issuing Bank"},{code:2,name:"Sample Issuing Bank"}],
+    merchantBanks:[{code:1,name:"Example Merchant Bank"},{code:2,name:"Sample Merchant Bank"}],
+    cards:[
+        {id:"DEMO-1001",owner:"Demo Customer A",merchantCode:1,networkCode:1,issuerCode:1,bankCode:1,expiry:"1/31/2030",address:"Training Address 1",address2:null,city:"Example City",state:"NY",zip:"00000",country:"USA",limit:5000,available:3500,active:true},
+        {id:"DEMO-1002",owner:"Demo Customer B",merchantCode:2,networkCode:2,issuerCode:2,bankCode:2,expiry:"6/30/2031",address:"Training Address 2",address2:"Unit B",city:"Example City",state:"NY",zip:"00000",country:"USA",limit:8000,available:6200,active:true},
+        {id:"DEMO-1003",owner:"Demo Customer C",merchantCode:1,networkCode:2,issuerCode:1,bankCode:2,expiry:"3/31/2032",address:"Training Address 3",address2:null,city:"Example City",state:"NY",zip:"00000",country:"USA",limit:3000,available:900,active:false}
+    ]
+};
+const fields=[
+    ["CardNumber","Credit Card Number","id"],["OwnerName","Card Owner Name","owner"],
+    ["CardMerchantCompany","Card Merchant Company","merchant"],["CardNetworkCompany","Card Network Company","network"],
+    ["CardIssuingBank","Card Issuing Bank","issuer"],["CardMerchantBank","Card Merchant Bank","bank"],
+    ["ExpirationDate","Expiration Date","expiry"],["Address1","Address Line 1","address"],["Address2","Address Line 2","address2"],
+    ["City","City","city"],["State","State","state"],["ZipCode","Zip Code","zip"],["Country","Country","country"],
+    ["CardLimit","Card Limit","limit"],["CardAvailableCredit","Card Available Credit","available"],["CardActivationStatus","Card Activation Status","active"]
+];
+const $=id=>document.getElementById(id);
+const target=$("searchTargetCreditCardNumberTextBox");
+const currency=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"});
+const titles={welcome:"EZRental POS System",erp:"Enterprise Resource Planning (ERP) System Portal",cards:"Credit Card Management System Portal",search:"Credit Card Search"};
+const parents={search:"cards",cards:"erp",erp:"welcome"};
+let currentForm="welcome",currentRecord=null;
+let printed=[];
+const storageKey="ezrental.synthetic.network-printer.v1";
+// Retain only generated synthetic printer output locally in this browser.
+try{
+    const saved=JSON.parse(localStorage.getItem(storageKey)||"[]");
+    if(Array.isArray(saved))printed=saved.filter(s=>typeof s==="string" && s.startsWith("SYNTHETIC TRAINING RECORD\n"));
+}catch(_){}
+for(const [suffix,label] of fields){
+    const row=document.createElement("div"),labelEl=document.createElement("label"),input=document.createElement("input");
+    const id="searchResults"+suffix+"TextBox";
+    row.className="field-row";labelEl.htmlFor=id;labelEl.textContent=label;
+    input.id=id;input.type="text";input.className="form-field";input.readOnly=true;
+    row.append(labelEl,input);$("resultFields").append(row);
+}
+function showForm(name){
+    if(name==="search"&&currentForm!=="search")clearSearch(false);
+    for(const form of Object.keys(titles))$(form).hidden=form!==name;
+    $("window").hidden=name==="closed";$("closed").hidden=name!=="closed";
+    $("window").classList.toggle("search-window",name==="search");
+    $("sampleHint").hidden=name!=="search";currentForm=name;
+    if(name!=="closed")$("windowTitle").textContent=titles[name];else $("restart").focus();
+    if(name==="search")target.focus();
+    else if(name!=="closed"){const first=$(name).querySelector("button:not([aria-disabled=true])");if(first)first.focus();}
+}
+function exitForm(){if(currentForm==="search")clearSearch(false);showForm(parents[currentForm]||"closed");}
+function lookup(id){
+    const raw=fixture.cards.find(row=>row.id.toUpperCase()===id.trim().toUpperCase());
+    if(!raw)return null;
+    const merchant=fixture.merchants.find(x=>x.code===raw.merchantCode),
+        network=fixture.networks.find(x=>x.code===raw.networkCode),
+        issuer=fixture.issuers.find(x=>x.code===raw.issuerCode),
+        bank=fixture.merchantBanks.find(x=>x.code===raw.bankCode);
+    if(!merchant||!network||!issuer||!bank)return null;
+    return {...raw,merchant:merchant.name,network:network.name,issuer:issuer.name,bank:bank.name,address2:raw.address2||""};
+}
+function displayValue(record,key){
+    if(!record)return "";
+    if(key==="active")return record.active?"True":"False";
+    if(key==="limit"||key==="available")return currency.format(record[key]);
+    return String(record[key]??"");
+}
+function renderResults(record){
+    for(const [suffix,,key] of fields)$("searchResults"+suffix+"TextBox").value=displayValue(record,key);
+}
+function clearResults(){currentRecord=null;renderResults(null);}
+function clearSearch(focus=true){target.value="";clearResults();if(focus)target.focus();}
+function showMessage(text,after){
+    $("messageTitle").textContent=titles[currentForm]||"EZRental POS System";
+    $("messageText").textContent=text;
+    const dlg=$("messageDialog");
+    const onClose=()=>{if(after)after();};
+    dlg.addEventListener("close",onClose,{once:true});
+    dlg.showModal();$("messageOK").focus();
+}
+function search(){
+    const key=target.value.trim();
+    clearResults();
+    const found=key?lookup(key):null;
+    if(!found){showMessage("Credit Card Record Not Found",()=>clearSearch());return;}
+    currentRecord=found;renderResults(found);
+}
+function formatPrint(r){
+    return [
+        "SYNTHETIC TRAINING RECORD","Credit Card information: ",
+        "Credit Card Number = "+r.id,"Credit Card Owner Name = "+r.owner,
+        "Credit Card Processing Merchant Service Company Code = "+r.merchantCode,
+        "Credit Card Processing Merchant Service Company Name = "+r.merchant,
+        "Credit Card Network Company Code = "+r.networkCode,"Credit Card Network Company Name = "+r.network,
+        "Credit Card Issuing Bank Code = "+r.issuerCode,"Credit Card Issuing Bank  Name = "+r.issuer,
+        "Credit Card Corporate Merchant Bank Code = "+r.bankCode,"Credit Card Corporate Merchant Bank Name = "+r.bank,
+        "Expiration Date = "+r.expiry,"AddressLine1 = "+r.address,"AddressLine2 = "+r.address2,
+        "City = "+r.city,"State = "+r.state,"Zip code = "+r.zip,"Country = "+r.country,
+        "Credit Card Limit = "+r.limit.toFixed(2),"Credit Card Available Credit = "+r.available.toFixed(2),
+        "Activation Status = "+(r.active?"True":"False")
+    ].join("\n");
+}
+function print(){
+    if(!currentRecord){showMessage("NO CREDIT CARD DATA AVAILABLE TO PRINT");return;}
+    printed.push(formatPrint(currentRecord));
+    try{localStorage.setItem(storageKey,JSON.stringify(printed));}catch(_){}
+    showMessage("Record Sent to Network Printer");
+}
+function openPrinter(){
+    $("printerText").textContent=printed.join("\n\n")||"No records printed.";
+    $("downloadPrint").disabled=printed.length===0;
+    $("printerDialog").showModal();
+}
+function downloadPrinter(){
+    if(!printed.length)return;
+    const blob=new Blob([printed.join("\r\n\r\n")],{type:"text/plain;charset=utf-8"});
+    const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="Network_Printer.txt";
+    document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>showForm(b.dataset.open)));
+document.querySelectorAll("[data-exit]").forEach(b=>b.addEventListener("click",exitForm));
+document.querySelectorAll("[data-sample]").forEach(b=>b.addEventListener("click",()=>{target.value=b.dataset.sample;clearResults();target.focus();}));
+$("closeWindow").addEventListener("click",exitForm);
+$("restart").addEventListener("click",()=>showForm("welcome"));
+$("searchForm").addEventListener("submit",e=>{e.preventDefault();search();});
+target.addEventListener("input",clearResults);
+$("searchPrintButton").addEventListener("click",print);
+$("searchClearButton").addEventListener("click",()=>clearSearch());
+$("messageOK").addEventListener("click",()=>$("messageDialog").close());
+$("messageClose").addEventListener("click",()=>$("messageDialog").close());
+$("openPrinter").addEventListener("click",openPrinter);
+$("printerClose").addEventListener("click",()=>$("printerDialog").close());
+$("printerOK").addEventListener("click",()=>$("printerDialog").close());
+$("downloadPrint").addEventListener("click",downloadPrinter);
+showForm("welcome");
+</script>
+</body>
+</html>

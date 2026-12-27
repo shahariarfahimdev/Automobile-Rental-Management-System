@@ -4,7 +4,9 @@
 
 Developed by **Shahariar Fahim** · City Tech, The City University of New York · Software Development with .NET
 
-[Desktop setup](#run-the-windows-desktop-application) · [Architecture](#system-architecture) · [Database integration](#database-integration) · [Interactive web demonstration](docs/index.html)
+[Desktop setup](#run-the-windows-desktop-application) · [Architecture](#system-architecture) · [Database integration](#database-integration) · [Web demonstration source](docs/index.html)
+
+**[Live web demonstration](https://shahariarfahimdev.github.io/Automobile-Rental-Management-System/)** — publishing source is prepared; this URL becomes available after the repository is renamed and GitHub Pages is enabled for the `master` branch, `/docs` folder.
 
 > The Windows Forms application is the real database-connected implementation. The browser demonstration is a separate educational simulation that uses synthetic records and does not connect to a live database. It is not a payment-processing service.
 
@@ -132,7 +134,7 @@ The DAO explicitly maps 20 selected columns to a transfer object; the form displ
 | Registration, modification, deletion and listing | Planned, not implemented |
 | Rental checkout, real payment processing | Outside current scope |
 
-The desktop application was built and exercised on Windows with the academic SQL Server database. The user reported successful navigation, search, print and validation tests. This is not a claim of an independent security audit or production readiness.
+The desktop application was built and exercised on Windows with the academic SQL Server database. Manual testing covered navigation, search, print and validation, as reported by the project developer. This is not a claim of an independent security audit or production readiness.
 
 ## Run the Windows desktop application
 
